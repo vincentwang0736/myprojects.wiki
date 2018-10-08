@@ -443,7 +443,7 @@ coin_trade_frozen：交易冻结金额</td></tr>
 41：data is null.;<br>
 101:order is not exist or has been finished.;<br>
 201:invalid argument.</td></tr>
-<tr><td>data</td><td>array</td><td>order_id：所撤销订单id</td></tr>
+<tr><td>data</td><td>array</td><td>返回数据，order_id：所撤销订单id</td></tr>
 <tr><td>msg</td><td>string</td><td><br>提示信息</td></tr>
 </table>
 
