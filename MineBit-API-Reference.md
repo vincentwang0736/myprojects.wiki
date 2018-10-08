@@ -378,8 +378,11 @@ finishtime：订单成交时间；<br>
 status：1：已成交，2：部分成交</td></tr>
 <tr><td>msg</td><td>string</td><td><br>提示信息</td></tr>
 </table>
+
 ### 备注
 * 更多返回错误代码请看首页的错误代码描述
+
+***
 
 ## 查询资产信息
 
@@ -446,5 +449,71 @@ coin_amount：可用金额；<br>
 coin_trade_frozen：交易冻结金额</td></tr>
 <tr><td>msg</td><td>string</td><td><br>提示信息</td></tr>
 </table>
+
+### 备注
+* 更多返回错误代码请看首页的错误代码描述
+
+***
+
+## 挂单
+
+### 简要描述：
+* 查询已成交订单接口
+### 请求URL：
+* https://api.minebit.com/openapi/v1/trade/order
+### 请求方式：
+* POST
+### 参数：
+<table border="0">
+<tr><th>参数名</th><th>必选</th><th>类型</th><th>说明</th></tr>
+<tr><td>accesskey</td><td>是</td><td>string</td><td>访问秘钥</td></tr>
+<tr><td>timestamp</td><td>是</td><td>int</td><td>时间戳</td></tr>
+<tr><td>signature</td><td>是</td><td>string</td><td>签名</td></tr>
+<tr><td>price</td><td>是</td><td>string</td><td>价格</td></tr>
+<tr><td>amount</td><td>是</td><td>string</td><td>数量</td></tr>
+<tr><td>symbol</td><td>是</td><td>string</td><td>交易对</td></tr>
+<tr><td>type</td><td>否</td><td>int</td><td>1：限价单；<br>2：市价单</td></tr>
+<tr><td>side</td><td>是</td><td>int</td><td>1：卖单；<br>2：买单</td></tr>
+</table>
+
+### 返回示例
+
+            {
+        "status": "success",
+        "err_no": 0,
+        "data": {
+            "error": null,
+            "result": {
+                "order_id": 116783
+            },
+            "id": 1534590591
+        },
+        "msg": "put order success"
+    }
+
+或
+
+        {
+        "status": "fail",
+        "err_no": 210,
+        "msg": "balance not enough.",
+        "data": []
+    }
+
+### 返回参数说明
+<table border="0">
+<tr><th>参数名</th><th>类型</th><th>说明</th></tr>
+<tr><td>status</td><td>string</td><td>状态，success：成功；fail：失败</td></tr>
+<tr><td>err_no</td><td>int</td><td>错误码，0：success.；<br>
+1：lack of arguments.；<br>
+2：The quantity of the list is less than the minimum quantity.；<br>
+41：data is null.;<br>
+100:place order error.;<br>
+201:invalid argument.;<br>
+210:balance not enough.</tr>
+<tr><td>data</td><td>array</td><td>返回数据，order_id：新建订单id</td></tr>
+<tr><td>msg</td><td>string</td><td><br>提示信息</td></tr>
+</table>
+
 ### 备注
 * 更多返回错误代码请看首页的错误代码描述
