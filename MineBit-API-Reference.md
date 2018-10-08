@@ -143,7 +143,7 @@ amount：order amount；<br>
 symbol：trading pair；<br>
 finishtime：order excuted time；<br>
 status：1:excuted 2:executed partially</td></tr>
-<tr><td>msg</td><td>string</td><td><br>notice message</td></tr>
+<tr><td>msg</td><td>string</td><td>notice message</td></tr>
 </table>
 
 ### Note
@@ -215,7 +215,7 @@ fail：fail</td></tr>
 <tr><td>data</td><td>array</td><td>returned data，coinname：coin name；<br>
 coin_amount：amount available；<br>
 coin_trade_frozen：trading frozen amount</td></tr>
-<tr><td>msg</td><td>string</td><td><br>notice message</td></tr>
+<tr><td>msg</td><td>string</td><td>notice message</td></tr>
 </table>
 
 ### Note
@@ -281,7 +281,7 @@ fail：fail</td></tr>
 201:invalid argument.;<br>
 210:balance not enough.</tr>
 <tr><td>data</td><td>array</td><td>returned data，order_id：new order id</td></tr>
-<tr><td>msg</td><td>string</td><td><br>notice message</td></tr>
+<tr><td>msg</td><td>string</td><td>notice message</td></tr>
 </table>
 
 ### Note
@@ -447,7 +447,7 @@ fail：fail</td></tr>
 101:order is not exist or has been finished.;<br>
 201:invalid argument.</td></tr>
 <tr><td>data</td><td>array</td><td>returned data，order_id：cancelled order id</td></tr>
-<tr><td>msg</td><td>string</td><td><br>notice message</td></tr>
+<tr><td>msg</td><td>string</td><td>notice message</td></tr>
 </table>
 
 ### Note
@@ -525,7 +525,7 @@ buy:buy；<br>
 sell：sell；<br>
 price：price<br>
 amount：order amount</td></tr>
-<tr><td>msg</td><td>string</td><td><br>notice message</td></tr>
+<tr><td>msg</td><td>string</td><td>notice message</td></tr>
 </table>
 
 ### Note
@@ -587,7 +587,7 @@ open：open price(day)；<br>
 symbol：trading pair；<br>
 buy：buy 1；<br>
 sell：sell 1</td></tr>
-<tr><td>msg</td><td>string</td><td><br>notice message</td></tr>
+<tr><td>msg</td><td>string</td><td>notice message</td></tr>
 </table>
 
 ### Note
@@ -672,7 +672,7 @@ deal_amount：deal amount；<br>
 order_id：order id；<br>
 amount：order amount；<br>
 symbol：trading pair；<br>
-<tr><td>msg</td><td>string</td><td><br>notice message</td></tr>
+<tr><td>msg</td><td>string</td><td>notice message</td></tr>
 </table>
 
 ### Note
@@ -749,7 +749,7 @@ avg_price:average transaction price；<br>
 deal_amount：deal amount；<br>
 type :1limited order，2market order；<br>
 side：1 sell order，2 buy order；</td></tr>
-<tr><td>msg</td><td>string</td><td><br>notice message</td></tr>
+<tr><td>msg</td><td>string</td><td>notice message</td></tr>
 </table>
 
 ### Note
@@ -819,7 +819,7 @@ high：the hignest price；<br>
 low：the lowest price；<br>
 open：open price(day)；<br>
 symbol：trading pair</td></tr>
-<tr><td>msg</td><td>string</td><td><br>notice message</td></tr>
+<tr><td>msg</td><td>string</td><td>notice message</td></tr>
 </table>
 
 ### Note
