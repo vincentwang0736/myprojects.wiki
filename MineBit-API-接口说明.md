@@ -284,6 +284,117 @@ coin_trade_frozen：交易冻结金额</td></tr>
 ### 备注
 * 更多返回错误代码请看首页的错误代码描述
 
+### 示例代码：
+
+    <?php
+        /**
+         * post请求
+         * @param $url $postfield array:$header
+         * @return json
+         */
+        function post_request($url, $postfield, $header=array())
+        {
+            $user_agent ="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/47.0.2526.80 Safari/537.36";
+            $ch = curl_init();    // 初始化CURL句柄
+            curl_setopt($ch, CURLOPT_URL, $url); //设置请求的URL
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER,1);// 设为TRUE把curl_exec()结果转化为字串，而不是直接输出
+            curl_setopt($ch, CURLOPT_POST, 1);//启用POST提交
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $postfield); //设置POST提交的字符串
+            curl_setopt($ch, CURLOPT_TIMEOUT, 50); // 超时时间
+            curl_setopt($ch, CURLOPT_USERAGENT, $user_agent);//HTTP请求User-Agent:头
+            if(!empty($header))
+            {
+                $header_data = array();
+                foreach ($header as $k=>$v)
+                {
+                    $str = $k.": ".$v;
+                    $header_data[] = $str;
+                }
+                curl_setopt($ch,CURLOPT_HTTPHEADER,$header_data);//设置HTTP头信息
+            }
+            // curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+            //     'Content-Type: application/json',
+            //     'Content-Length: ' . strlen($postfield)
+            // ));
+            $document = curl_exec($ch); //执行预定义的CURL
+            curl_close($ch);
+            return $document;
+        }
+        /**
+         * get请求
+         * @param $url array:$header
+         * @return json
+         */
+        function get_request($url, $header=array())
+        {
+            $user_agent ="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/47.0.2526.80 Safari/537.36";
+            $ch = curl_init();    // 初始化CURL句柄
+            curl_setopt($ch, CURLOPT_URL, $url); //设置请求的URL
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER,1);// 设为TRUE把curl_exec()结果转化为字串，而不是直接输出
+            curl_setopt($ch, CURLOPT_TIMEOUT, 50); // 超时时间
+            curl_setopt($ch, CURLOPT_USERAGENT, $user_agent);//HTTP请求User-Agent:头
+            if(!empty($header))
+            {
+                $header_data = array();
+                foreach ($header as $k=>$v)
+                {
+                    $str = $k.": ".$v;
+                    $header_data[] = $str;
+                }
+                curl_setopt($ch,CURLOPT_HTTPHEADER,$header_data);//设置HTTP头信息
+            }
+            $document = curl_exec($ch); //执行预定义的CURL
+            curl_close($ch);
+            return $document;
+        }
+        /**
+         * 拼接请求参数
+         * @param array $params
+         * @return str
+         */
+        function get_param_str($params)
+        {
+            ksort($params);
+            $str = "";
+            foreach ($params as $k=>$v)
+            {
+                $str .= $k."=".$v."&";
+            }
+            $str = rtrim($str, "&");
+            return $str;
+        }
+        $tmp_host = "https://api.minebit.com/openapi";
+        $tmp_resource_path = "/v1/trade/order";
+        $params = array();
+        $params['accesskey'] = "xxxxxxxxxxxxxxxxxxxxxxxx"; 
+        $date = date("Y-m-d",time());
+        list($msec, $sec) = explode(' ', microtime());
+        $msectime =  (float)sprintf('%.0f', (floatval($msec) + floatval($sec)) * 1000);
+        $params['timestamp'] = $msectime;
+        $params['price'] = 5000;
+        $params['amount'] = 1;
+        $params['symbol'] = "eth_btc";
+        $params['type'] = 1;
+        $params['side'] = 1;
+        $secretkey = "xxxxxxxxxxxxxxxxxxxxxxxxxx";
+        // 生成签名
+        ksort($params);
+        $params_str = "";
+        foreach ($params as $key => $value) {
+            $params_str .= $key ."=". $value ."&";
+        }
+        // $params_str = rtrim($params_str, "=");
+        $params['signature'] = strtoupper(md5($params_str . "secretkey=" . $secretkey));
+        echo $params['timestamp'];echo "<br />";    // 查看时间戳时将此行注释放开
+        var_dump($params['signature']);die;    // 查看生成签名时将此行注释放开
+        $params_str .= "signature=".$params['signature'];
+        $url = $tmp_host.$tmp_resource_path."?".$params_str;
+        //return post_request($url, $params);
+         $res = post_request($url, $params);
+         print_r(json_decode($res,true));
+         echo "\n";
+
+
 ***
 
 ## 撤销订单
