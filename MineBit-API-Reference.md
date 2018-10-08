@@ -224,7 +224,7 @@ coin_trade_frozen：交易冻结金额</td></tr>
 ## 挂单
 
 ### 简要描述：
-* 查询已成交订单接口
+* 挂单接口
 ### 请求URL：
 * https://api.minebit.com/openapi/v1/trade/order
 ### 请求方式：
