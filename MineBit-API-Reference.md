@@ -420,3 +420,64 @@ amount：挂单数量</td></tr>
 
 ### 备注
 * 更多返回错误代码请看首页的错误代码描述
+
+***
+
+## 行情
+
+### 简要描述：
+* 行情接口
+### 请求URL：
+* https://api.minebit.com/openapi/v1/market/quote
+### 请求方式：
+* POST
+### 参数：
+<table border="0">
+<tr><th>参数名</th><th>必选</th><th>类型</th><th>说明</th></tr>
+<tr><td>symbol</td><td>是</td><td>string</td><td>交易对</td></tr>
+</table>
+
+### 返回示例
+
+      {
+        "status": "success",
+        "data": [
+            {
+                "close": 9,
+                "vol": 81.355,
+                "amount": 81.355,
+                "count": 69,
+                "high": 13,
+                "low": 0.000001,
+                "open": 0.01,
+                "symbol": "eth_btc",
+                "buy": 6,
+                "sell": 9
+            }
+        ],
+        "err_no": 0,
+        "msg": "success"
+    }
+
+### 返回参数说明
+<table border="0">
+<tr><th>参数名</th><th>类型</th><th>说明</th></tr>
+<tr><td>status</td><td>string</td><td>状态，success：成功；fail：失败</td></tr>
+<tr><td>err_no</td><td>int</td><td>错误码，0：成功；<br>
+1：失败；<br>
+2：数据为空</td></tr>
+<tr><td>data</td><td>array</td><td>返回数据，close:收盘价（日）；<br>
+vol:成交的金额；<br>
+amount：成交的数量；<br>
+count：成交笔数；<br>
+high：最高价；<br>
+low：最低价；<br>
+open：开盘价（日）；<br>
+symbol：交易对；<br>
+buy：买一价；<br>
+sell：卖一价</td></tr>
+<tr><td>msg</td><td>string</td><td><br>提示信息</td></tr>
+</table>
+
+### 备注
+* 更多返回错误代码请看首页的错误代码描述
