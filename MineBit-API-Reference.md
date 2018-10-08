@@ -283,3 +283,63 @@ coin_trade_frozen：交易冻结金额</td></tr>
 
 ### 备注
 * 更多返回错误代码请看首页的错误代码描述
+
+***
+
+## 撤销订单
+
+### 简要描述：
+* 撤销订单接口
+### 请求URL：
+* https://api.minebit.com/openapi/v1/trade/cancel_order
+### 请求方式：
+* POST
+### 参数：
+<table border="0">
+<tr><th>参数名</th><th>必选</th><th>类型</th><th>说明</th></tr>
+<tr><td>accesskey</td><td>是</td><td>string</td><td>访问秘钥</td></tr>
+<tr><td>timestamp</td><td>是</td><td>int</td><td>时间戳</td></tr>
+<tr><td>signature</td><td>是</td><td>string</td><td>签名</td></tr>
+<tr><td>symbol</td><td>是</td><td>string</td><td>交易对</td></tr>
+<tr><td>order_id</td><td>是</td><td>int</td><td>订单id</td></tr>
+</table>
+
+### 返回示例
+
+      {
+        "status": "success",
+        "err_no": 0,
+        "data": {
+            "error": null,
+            "result": {
+                "order_id": 1878
+            },
+            "id": 1534313548
+        },
+        "msg": "cancellation success."
+    }
+
+或
+
+    {
+        "status": "fail",
+        "err_no": 101,
+        "msg": "order is not exist or has been cancelled.",
+        "data": []
+    }
+
+### 返回参数说明
+<table border="0">
+<tr><th>参数名</th><th>类型</th><th>说明</th></tr>
+<tr><td>status</td><td>string</td><td>状态，success：成功；fail：失败</td></tr>
+<tr><td>err_no</td><td>int</td><td>错误码，0：success.；<br>
+1：lack of arguments.；<br>
+41：data is null.;<br>
+101:order is not exist or has been finished.;<br>
+201:invalid argument.</td></tr>
+<tr><td>data</td><td>array</td><td>order_id：所撤销订单id</td></tr>
+<tr><td>msg</td><td>string</td><td><br>提示信息</td></tr>
+</table>
+
+### 备注
+* 更多返回错误代码请看首页的错误代码描述
