@@ -565,3 +565,148 @@ symbol：交易对；<br>
 
 ### 备注
 * 更多返回错误代码请看首页的错误代码描述
+
+***
+
+## 获取未成交订单详情
+
+### 简要描述：
+* 获取未成交订单详情接口
+### 请求URL：
+* https://api.minebit.com/openapi/v1/trade/order_info
+### 请求方式：
+* POST
+### 参数：
+<table border="0">
+<tr><th>参数名</th><th>必选</th><th>类型</th><th>说明</th></tr>
+<tr><td>accesskey</td><td>是</td><td>string</td><td>访问秘钥</td></tr>
+<tr><td>timestamp</td><td>是</td><td>int</td><td>时间戳</td></tr>
+<tr><td>signature</td><td>是</td><td>string</td><td>签名</td></tr>
+<tr><td>symbol</td><td>是</td><td>string</td><td>交易对</td></tr>
+<tr><td>ordier_id</td><td>是</td><td>int</td><td>交易订单id</td></tr>
+</table>
+
+### 返回示例
+
+    {
+        "status": "fail",
+        "err_no": 42,
+        "data": [],
+        "msg": "data is null or this order has been finished."
+    }
+
+或
+
+      {
+        "status": "success",
+        "err_no": 0,
+        "data": {
+            "error": null,
+            "result": {
+                "amount": "0.05",
+                "addtime": 1534322265304,
+                "deal_amount": "0",
+                "order_id": 1888,
+                "avg_price": "0.1",
+                "status": 0,
+                "type": 1,
+                "side": 1,
+                "symbol": "eth_btc"
+            },
+            "id": 1534336146847
+        },
+        "msg": "get order detail success."
+    }
+
+### 返回参数说明
+<table border="0">
+<tr><th>参数名</th><th>类型</th><th>说明</th></tr>
+<tr><td>status</td><td>string</td><td>状态，success：成功；fail：失败</td></tr>
+<tr><td>err_no</td><td>int</td><td>错误码，0：success.；<br>
+1：lack of arguments.；<br>
+41：data is null.;<br>
+42：data is null or this order has been finished.；<br>
+201:invalid argument.</td></tr>
+<tr><td>data</td><td>array</td><td>返回数据，amount：数量；<br>
+addtime：订单创建时间；<br>
+order_id：订单id；<br>
+status：0未成交，1已成交；<br>
+symbol:交易对；<br>
+avg_price:平均成交价；<br>
+deal_amount：成交量；<br>
+type :1限价单，2市价单；<br>
+side：1卖单，2买单；</td></tr>
+<tr><td>msg</td><td>string</td><td><br>提示信息</td></tr>
+</table>
+
+### 备注
+* 更多返回错误代码请看首页的错误代码描述
+
+***
+
+## 所有交易对24小时行情
+
+### 简要描述：
+* 所有交易对24小时行情接口
+### 请求URL：
+* https://api.minebit.com/openapi/v1/market/all_quote
+### 请求方式：
+* POST
+* GET
+### 参数：
+<table border="0">
+<tr><th>参数名</th><th>必选</th><th>类型</th><th>说明</th></tr>
+</table>
+
+### 返回示例
+
+      {
+        "status": "success",
+        "data": [
+            {
+                "id": 1534636800,
+                "close": 0.06,
+                "vol": 1074.4,
+                "amount": 1074.4,
+                "count": 559,
+                "high": 22,
+                "low": 0.04,
+                "open": 9,
+                "symbol": "eth_btc"
+            },
+            {
+                "id": 1534636800,
+                "close": 0.0763,
+                "vol": 0,
+                "amount": 0,
+                "count": 0,
+                "high": 0.0763,
+                "low": 0.0763,
+                "open": 0.0763,
+                "symbol": "mbt_btc"
+            }
+        ],
+        "err_no": 0,
+        "msg": "success"
+    }
+
+### 返回参数说明
+<table border="0">
+<tr><th>参数名</th><th>类型</th><th>说明</th></tr>
+<tr><td>status</td><td>string</td><td>状态，success：成功；fail：失败</td></tr>
+<tr><td>err_no</td><td>int</td><td>错误码，0：成功.<br>
+1：失败.<br></tr>
+<tr><td>data</td><td>array</td><td>返回数据，id:数据的id；<br>
+close:收盘价（日）；<br>
+vol:成交的金额；<br>
+amount：成交的数量；<br>
+count：成交笔数；<br>
+high：最高价；<br>
+low：最低价；<br>
+open：开盘价（日）；<br>
+symbol：交易对</td></tr>
+<tr><td>msg</td><td>string</td><td><br>提示信息</td></tr>
+</table>
+
+### 备注
+* 更多返回错误代码请看首页的错误代码描述
