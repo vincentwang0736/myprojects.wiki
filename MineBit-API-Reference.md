@@ -343,3 +343,80 @@ coin_trade_frozen：交易冻结金额</td></tr>
 
 ### 备注
 * 更多返回错误代码请看首页的错误代码描述
+
+***
+
+## 查询交易深度
+
+### 简要描述：
+* 查询交易深度接口
+### 请求URL：
+* https://api.minebit.com/openapi/v1/market/depth
+### 请求方式：
+* POST
+### 参数：
+<table border="0">
+<tr><th>参数名</th><th>必选</th><th>类型</th><th>说明</th></tr>
+<tr><td>symbol</td><td>是</td><td>string</td><td>交易对</td></tr>
+<tr><td>type</td><td>否</td><td>int</td><td>1：限价单；<br>2：市价单</td></tr>
+<tr><td>side</td><td>是</td><td>int</td><td>0：买卖单；<br>1：卖单；<br>2：买单</td></tr>
+</table>
+
+### 返回示例
+
+      {
+        "status": "success",
+        "err_no": 0,
+        "msg": "get depth success",
+        "data": {
+            "depth": {
+                "buy": [
+                    {
+                        "price": 0.05,
+                        "amount": 9.807
+                    },
+                    {
+                        "price": 0.02,
+                        "amount": 0.002
+                    },
+                    {
+                        "price": 0.01,
+                        "amount": 10
+                    },
+                    {
+                        "price": 0.001,
+                        "amount": 1.01
+                    }
+                ],
+                "sell": [
+                    {
+                        "price": 0.1,
+                        "amount": 1.029
+                    },
+                    {
+                        "price": 0.14,
+                        "amount": 0.1
+                    }
+                ]
+            }
+        }
+    }
+
+### 返回参数说明
+<table border="0">
+<tr><th>参数名</th><th>类型</th><th>说明</th></tr>
+<tr><td>status</td><td>string</td><td>状态，success：成功；fail：失败</td></tr>
+<tr><td>err_no</td><td>int</td><td>错误码，0：success.；<br>
+1：lack of arguments.；<br>
+41：data is null.;<br>
+201:invalid argument.</td></tr>
+<tr><td>data</td><td>array</td><td>返回数据， depth：深度；<br>
+buy:买入；<br>
+sell：卖出；<br>
+price：价格；<br>
+amount：挂单数量</td></tr>
+<tr><td>msg</td><td>string</td><td><br>提示信息</td></tr>
+</table>
+
+### 备注
+* 更多返回错误代码请看首页的错误代码描述
