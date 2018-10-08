@@ -481,3 +481,87 @@ sell：卖一价</td></tr>
 
 ### 备注
 * 更多返回错误代码请看首页的错误代码描述
+
+***
+
+## 查询未成交订单
+
+### 简要描述：
+* 查询未成交订单接口
+### 请求URL：
+* https://api.minebit.com/openapi/v1/trade/pending_orders
+### 请求方式：
+* POST
+### 参数：
+<table border="0">
+<tr><th>参数名</th><th>必选</th><th>类型</th><th>说明</th></tr>
+<tr><td>accesskey</td><td>是</td><td>string</td><td>访问秘钥</td></tr>
+<tr><td>timestamp</td><td>是</td><td>int</td><td>时间戳</td></tr>
+<tr><td>signature</td><td>是</td><td>string</td><td>签名</td></tr>
+<tr><td>symbol</td><td>是</td><td>string</td><td>交易对</td></tr>
+<tr><td>offset</td><td>是</td><td>int</td><td>偏移量，默认0</td></tr>
+<tr><td>limit</td><td>是</td><td>int</td><td>显示量</td></tr>
+<tr><td>type</td><td>否</td><td>int</td><td>1：限价单；<br>2：市价单（暂不支持）</td></tr>
+<tr><td>side</td><td>否</td><td>int</td><td>0：买卖单；<br>1：卖单；（暂不支持）<br>2：买单（暂不支持）</td></tr>
+</table>
+
+### 返回示例
+
+      {
+        "status": "fail",
+        "err_no": 41,
+        "data": [],
+        "msg": "data is null"
+    }
+
+或
+
+    {
+    "status": "success",
+    "err_no": 0,
+    "data": [
+        {
+            "side":2,
+            "addtime": 1534265644610,
+            "type": 1,
+            "price": "0.1",
+            "deal_amount": "0e-16",
+            "order_id": 1867,
+            "amount": "0.12",
+            "symbol": "eth_btc"
+        },
+        {
+            "side":1,
+            "addtime": 1534263433920,
+            "type": 1,
+            "price": "0.1",
+            "deal_amount": "0e-16",
+            "order_id": 1866,
+            "amount": "0.12",
+            "symbol": "eth_btc"
+        }
+    ],
+    "msg": "get pending orders success"
+}
+
+### 返回参数说明
+<table border="0">
+<tr><th>参数名</th><th>类型</th><th>说明</th></tr>
+<tr><td>status</td><td>string</td><td>状态，success：成功；fail：失败</td></tr>
+<tr><td>err_no</td><td>int</td><td>错误码，0：success.；<br>
+1：lack of arguments.；<br>
+41：data is null.;<br>
+201:invalid argument.</td></tr>
+<tr><td>data</td><td>array</td><td>返回数据，side: 1卖单，2买单；<br>
+addtime：订单创建时间；<br>
+type：1限价单，2：市价单；<br>
+price：价格；<br>
+deal_amount：成交量；<br>
+order_id：订单id；<br>
+amount：挂单数量；<br>
+symbol：交易对；<br>
+<tr><td>msg</td><td>string</td><td><br>提示信息</td></tr>
+</table>
+
+### 备注
+* 更多返回错误代码请看首页的错误代码描述
