@@ -312,10 +312,7 @@ coin_trade_frozen：交易冻结金额</td></tr>
                 }
                 curl_setopt($ch,CURLOPT_HTTPHEADER,$header_data);//设置HTTP头信息
             }
-            // curl_setopt($ch, CURLOPT_HTTPHEADER, array(
-            //     'Content-Type: application/json',
-            //     'Content-Length: ' . strlen($postfield)
-            // ));
+            
             $document = curl_exec($ch); //执行预定义的CURL
             curl_close($ch);
             return $document;
@@ -383,14 +380,12 @@ coin_trade_frozen：交易冻结金额</td></tr>
         foreach ($params as $key => $value) {
             $params_str .= $key ."=". $value ."&";
         }
-        // $params_str = rtrim($params_str, "=");
         $params['signature'] = strtoupper(md5($params_str . "secretkey=" . $secretkey));
         echo $params['timestamp'];echo "<br />";    // 查看时间戳时将此行注释放开
         var_dump($params['signature']);die;    // 查看生成签名时将此行注释放开
         $params_str .= "signature=".$params['signature'];
         $url = $tmp_host.$tmp_resource_path."?".$params_str;
-        //return post_request($url, $params);
-         $res = post_request($url, $params);
+        $res = post_request($url, $params);
          print_r(json_decode($res,true));
          echo "\n";
 
