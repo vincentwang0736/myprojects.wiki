@@ -68,9 +68,312 @@ timestamp=1534591800543<br>
 ### 参数：
 <table border="0">
 <tr><th>参数名</th><th>必选</th><th>类型</th><th>说明</th></tr>
-<tr><th>参数名</th><th>必选</th><th>类型</th><th>说明</th></tr>
-<tr><th>参数名</th><th>必选</th><th>类型</th><th>说明</th></tr>
-<tr><th>参数名</th><th>必选</th><th>类型</th><th>说明</th></tr>
-<tr><th>参数名</th><th>必选</th><th>类型</th><th>说明</th></tr>
+<tr><td>accesskey</td><td>是</td><td>string</td><td>访问秘钥</td></tr>
+<tr><td>timestamp</td><td>是</td><td>int</td><td>时间戳</td></tr>
+<tr><td>signature</td><td>是</td><td>string</td><td>签名</td></tr>
+<tr><td>symbol</td><td>是</td><td>string</td><td>交易对</td></tr>
+<tr><td>offset</td><td>是</td><td>int</td><td>偏移量，默认0</td></tr>
+<tr><td>limit</td><td>是</td><td>int</td><td>显示量</td></tr>
+<tr><td>type</td><td>否</td><td>int</td><td>1：限价单；<br>2：市价单</td></tr>
+<tr><td>side</td><td>否</td><td>int</td><td>0：买卖单；<br>1：卖单；<br>2：买单</td></tr>
 </table>
 
+### 返回示例
+
+      {
+        "status": "fail",
+        "err_no": 41,
+        "data": [],
+        "msg": "data is null"
+    }
+
+或
+
+    {
+        "status": "success",
+        "err_no": 0,
+        "data": [
+            {
+                "side": 2,
+                "addtime": 1534677163694,
+                "type": 1,
+                "price": "0.5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.068122",
+                "order_id": 116875
+            },
+            {
+                "side": 2,
+                "addtime": 1534676344411,
+                "type": 1,
+                "price": "0.5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.062618",
+                "order_id": 116874
+            },
+            {
+                "side": 2,
+                "addtime": 1534666942225,
+                "type": 1,
+                "price": "0.5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.057496",
+                "order_id": 116873
+            },
+            {
+                "side": 2,
+                "addtime": 1534666846724,
+                "type": 1,
+                "price": "0.5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.055374",
+                "order_id": 116872
+            },
+            {
+                "side": 2,
+                "addtime": 1534643520609,
+                "type": 1,
+                "price": "0.5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.5",
+                "order_id": 116787
+            },
+            {
+                "side": 2,
+                "addtime": 1534642814300,
+                "type": 1,
+                "price": "0.5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.5",
+                "order_id": 116786
+            },
+            {
+                "side": 2,
+                "addtime": 1534590591453,
+                "type": 1,
+                "price": "0.1",
+                "avg_price": 0.093,
+                "amount": "1.2",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.12",
+                "order_id": 116783
+            },
+            {
+                "side": 2,
+                "addtime": 1534583440125,
+                "type": 1,
+                "price": "0.5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.5",
+                "order_id": 2110
+            },
+            {
+                "side": 2,
+                "addtime": 1534583440125,
+                "type": 1,
+                "price": "0.5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.5",
+                "order_id": 2106
+            },
+            {
+                "side": 2,
+                "addtime": 1534579178490,
+                "type": 1,
+                "price": "0.5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.006",
+                "order_id": 2086
+            },
+            {
+                "side": 2,
+                "addtime": 1534570141217,
+                "type": 1,
+                "price": "0.5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.009",
+                "order_id": 2070
+            },
+            {
+                "side": 2,
+                "addtime": 1534570041480,
+                "type": 1,
+                "price": "0.5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.009",
+                "order_id": 2069
+            },
+            {
+                "side": 2,
+                "addtime": 1534493845666,
+                "type": 1,
+                "price": "0.07",
+                "avg_price": 0.093,
+                "amount": "0.007",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.00007",
+                "order_id": 2016
+            },
+            {
+                "side": 2,
+                "addtime": 1533456400905,
+                "type": 1,
+                "price": "5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.1",
+                "order_id": 1969
+            },
+            {
+                "side": 2,
+                "addtime": 1533456366088,
+                "type": 1,
+                "price": "5",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.1",
+                "order_id": 1968
+            },
+            {
+                "side": 2,
+                "addtime": 1533456313094,
+                "type": 1,
+                "price": "0.1",
+                "avg_price": 0.093,
+                "amount": "100",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "10",
+                "order_id": 1967
+            },
+            {
+                "side": 2,
+                "addtime": 1533452297555,
+                "type": 1,
+                "price": "1",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.09901792",
+                "order_id": 1961
+            },
+            {
+                "side": 2,
+                "addtime": 1533450502800,
+                "type": 1,
+                "price": "1",
+                "avg_price": 0.093,
+                "amount": "1",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.09146833",
+                "order_id": 1960
+            },
+            {
+                "side": 2,
+                "addtime": 1533369022870,
+                "type": 1,
+                "price": "0.1",
+                "avg_price": 0.093,
+                "amount": "0.12",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.00846876",
+                "order_id": 1956
+            },
+            {
+                "side": 2,
+                "addtime": 1533357499640,
+                "type": 1,
+                "price": "0.1",
+                "avg_price": 0.093,
+                "amount": "0.12",
+                "symbol": "eth_btc",
+                "finishtime": 1534924649050,
+                "status": 1,
+                "deal_amount": "0.0075432",
+                "order_id": 1952
+            }
+        ],
+        "msg": "get finished orders success."
+    }
+
+### 返回参数说明
+<table border="0">
+<tr><th>参数名</th><th>类型</th><th>说明</th></tr>
+<tr><td>status</td><td>string</td><td>错误码，0：success.；<br>
+1：lack of arguments.；<br>
+41：data is null.;<br>
+201:invalid argument.</td></tr>
+<tr><td>data</td><td>array</td><td>返回数据，side: 1卖单，2买单；<br>
+addtime：订单创建时间；<br>
+type：1限价单，2：市价单；<br>
+price：价格；<br>
+avg_price:平均成交价格；<br>
+deal_amount：成交量；<br>
+order_id：订单id；<br>
+amount：挂单数量；<br>
+symbol：交易对；<br>
+finishtime：订单成交时间；<br>
+status：1：已成交，2：部分成交</td></tr>
+<tr><td>msg</td><td>string</td><td><br>提示信息</td></tr>
+</table>
